@@ -60,7 +60,7 @@
       font-size: 0.85rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.75);
       text-decoration: none;
       transition: color 0.2s;
     }
@@ -109,7 +109,7 @@
     .doc-intro {
       font-size: 1.1rem;
       line-height: 1.72;
-      color: rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.75);
       max-width: 560px;
     }
 
@@ -198,7 +198,7 @@
 
     .doc-footer p {
       font-size: 0.95rem;
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.75);
       margin-bottom: 10px;
     }
 
@@ -222,18 +222,40 @@
       .sign-cta { padding: 28px 24px; }
       .doc-footer { padding: 32px 24px; }
     }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      background: var(--neon);
+      color: var(--green);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 24px;
+      z-index: 999;
+    }
+    .skip-link:focus { top: 8px; }
+
+    :focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+    :focus:not(:focus-visible) { outline: none; }
   </style>
 </head>
 <body>
 
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
 <!-- ─── TOP BAR ──────────────────────────────── -->
-<div class="topbar">
+<header class="topbar" role="banner">
   <a href="index.html" class="topbar-logo">
     <img src="assets/logo-transparent.svg" alt="">
     Tempo T&amp;F
   </a>
   <a href="index.html" class="topbar-back">&larr; Back to Site</a>
-</div>
+</header>
 
 <!-- ─── HERO ─────────────────────────────────── -->
 <div class="doc-hero">
@@ -245,6 +267,7 @@
 </div>
 
 <!-- ─── BODY ─────────────────────────────────── -->
+<main id="main-content">
 <div class="doc-body">
 
   <div class="doc-section">
@@ -295,6 +318,8 @@
   </div>
 
 </div>
+
+</main>
 
 <!-- ─── FOOTER ────────────────────────────────── -->
 <div class="doc-footer">
