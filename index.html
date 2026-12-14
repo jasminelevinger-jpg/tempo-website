@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tempo Track & Field | Sacramento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:     #0f2e1d;
+      --neon:      #C8FF00;
+      --teal:      #3990a5;
+      --white:     #ffffff;
+      --off-white: #f4f3ef;
+      --light-gray:#e0dfd9;
+      --dark-bg:   #060d08;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--green);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── SKIP LINK ──────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      background: var(--neon);
+      color: var(--green);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 24px;
+      z-index: 999;
+    }
+
+    .skip-link:focus { top: 8px; }
+
+    /* ─── FOCUS VISIBLE ──────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--neon);
+      outline-offset: 3px;
+    }
+
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* ─── OFF-SEASON BANNER ──────────────────── */
+    .offseason-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 101;
+      background: var(--neon);
+      color: var(--green);
+      text-align: center;
+      padding: 10px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .offseason-banner strong { font-weight: 900; }
+
+    /* ─── NAVIGATION ─────────────────────────── */
+    nav {
+      position: fixed;
+      top: 40px; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 48px;
+      transition: background 0.35s ease, padding 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(6, 13, 8, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 14px 48px;
+      top: 40px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 56px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--neon); }
+
+    .nav-cta {
+      color: var(--green) !important;
+      background: var(--neon);
+      padding: 10px 26px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: #b0e000 !important;
+      color: var(--green) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--green);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav a:hover { color: var(--neon); }
+
+    .mobile-nav-close {
+      position: absolute;
+      top: 24px; right: 48px;
+      font-size: 2.5rem;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+
+    /* ─── HERO ───────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+    }
+
+    /* Dark gradient over video so text pops */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(6,13,8,0.85) 0%,
+        rgba(6,13,8,0.3) 40%,
+        rgba(6,13,8,0.15) 100%
+      );
+    }
+
+    /* Track oval decorations */
+    .hero-oval {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 560px;
+      height: 740px;
+      border: 2px solid rgba(57,144,165,0.28);
+      border-radius: 280px;
+      pointer-events: none;
+    }
+
+    .hero-oval::before {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border: 1.5px solid rgba(57,144,165,0.18);
+      border-radius: 256px;
+    }
+
+    .hero-oval::after {
+      content: '';
+      position: absolute;
+      inset: 52px;
+      border: 1px solid rgba(57,144,165,0.1);
+      border-radius: 232px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 48px 88px;
+      max-width: 920px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 11vw, 10.5rem);
+      line-height: 0.87;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.65);
+      max-width: 460px;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ─── BUTTONS ─────────────────────────────── */
+    .btn {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 42px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-neon {
+      background: var(--neon);
+      color: var(--green);
+    }
+
+    .btn-neon:hover { background: #b8ee00; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .btn-ghost:hover { border-color: var(--neon); color: var(--neon); }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--green);
+    }
+
+    .btn-white:hover { background: var(--neon); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; right: 48px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,0.35);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint-line {
+      width: 56px; height: 1px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ─── MARQUEE ─────────────────────────────── */
+    .marquee {
+      background: var(--dark-bg);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(200,255,0,0.2);
+      border-bottom: 1px solid rgba(200,255,0,0.2);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: ticker 20s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon);
+      padding: 0 32px;
+    }
+
+    .marquee-sep {
+      color: var(--teal);
+      font-size: 1rem;
+      padding: 0 4px;
+    }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── UTILITIES ───────────────────────────── */
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 18px;
+    }
+
+    .section-label--dark { color: var(--teal); }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      line-height: 0.93;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+
+    .section-title--white { color: var(--white); }
+
+    .section-body {
+      font-size: 1.1rem;
+      line-height: 1.78;
+      color: #3d3d3d;
+    }
+
+    /* ─── ABOUT ───────────────────────────────── */
+    .about {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      min-height: 90vh;
+    }
+
+    .about-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+    }
+
+    .about-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.7s ease;
+    }
+
+    .about-media:hover img { transform: scale(1.03); }
+
+    /* Neon-to-teal edge accent on the photo */
+    .about-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      right: auto;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--neon), var(--teal));
+    }
+
+    .about-content {
+      background: var(--off-white);
+      padding: 88px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-body { margin-bottom: 18px; }
+
+    .founders-block {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .founders-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .founders-names {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--green);
+    }
+
+    /* ─── PILLARS ─────────────────────────────── */
+    .pillars {
+      background: var(--green);
+      padding: 110px 48px;
+    }
+
+    .pillars-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 72px;
+    }
+
+    .pillars-head-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.2rem, 6vw, 6rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--white);
+      max-width: 480px;
+    }
+
+    /* Italic accent on last word */
+    .pillars-head-title em {
+      font-style: italic;
+      color: var(--neon);
+    }
+
+    .pillars-head-sub {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.75);
+      max-width: 260px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .pillar {
+      background: rgba(255,255,255,0.03);
+      padding: 52px 44px;
+      border-top: 3px solid var(--neon);
+      transition: background 0.3s;
+    }
+
+    .pillar:nth-child(2) { border-top-color: var(--teal); }
+
+    .pillar:hover { background: rgba(200,255,0,0.05); }
+
+    .pillar-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      color: rgba(200,255,0,0.12);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .pillar-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .pillar-desc {
+      font-size: 1rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ─── FULL-WIDTH IMAGE FEATURE ───────────── */
+    .feature-img {
+      height: 70vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .feature-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        rgba(6,13,8,0.65) 0%,
+        transparent 60%
+      );
+    }
+
+    .feature-img-text {
+      position: absolute;
+      bottom: 56px;
+      left: 56px;
+    }
+
+    .feature-img-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 12px;
+    }
+
+    .feature-img-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    /* ─── PHOTO SPLIT ────────────────────────── */
+    .photo-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 620px;
+    }
+
+    .split-panel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .split-panel:hover img { transform: scale(1.04); }
+
+    .split-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,13,8,0.8) 0%, transparent 55%);
+    }
+
+    .split-label {
+      position: absolute;
+      bottom: 36px;
+      left: 36px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .split-label span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--neon);
+      margin-bottom: 4px;
+    }
+
+
+    /* Neon divider between split panels */
+    .split-panel:first-child::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--neon);
+      z-index: 2;
+    }
+
+    /* ─── SCHEDULE ───────────────────────────── */
+    .schedule {
+      background: var(--off-white);
+      padding: 110px 48px;
+    }
+
+    .schedule-inner { max-width: 1200px; margin: 0 auto; }
+
+    .schedule-head { margin-bottom: 64px; }
+
+    .schedule-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .sched-card {
+      background: var(--white);
+      padding: 52px 56px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.05);
+    }
+
+    .sched-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 5px; height: 100%;
+      background: var(--neon);
+    }
+
+    .sched-day {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .sched-time {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--teal);
+      margin-bottom: 22px;
+    }
+
+    .sched-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #555;
+    }
+
+    .sched-badge {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 7px 18px;
+      background: var(--neon);
+      color: var(--green);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .location-bar {
+      background: var(--green);
+      padding: 44px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .location-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 6px;
+    }
+
+    .location-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--white);
+    }
+
+    .location-note {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 4px;
+    }
+
+    /* ─── WHAT WE OFFER ──────────────────────── */
+    .offer {
+      background: var(--white);
+      padding: 110px 48px;
+    }
+
+    .offer-inner { max-width: 1200px; margin: 0 auto; }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 64px;
+    }
+
+    .offer-item {
+      padding: 44px 40px;
+      border-top: 2px solid var(--light-gray);
+      border-right: 1px solid var(--light-gray);
+      transition: background 0.25s;
+    }
+
+    .offer-item:nth-child(3),
+    .offer-item:nth-child(6) { border-right: none; }
+
+    .offer-item:hover {
+      background: var(--off-white);
+    }
+
+    .offer-item:hover .offer-num { color: var(--neon); }
+
+    .offer-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--teal);
+      margin-bottom: 20px;
+      transition: color 0.2s;
+    }
+
+    .offer-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .offer-desc {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #555;
+    }
+
+    /* ─── SWAG ──────────────────────────────── */
+    .swag {
+      background: var(--green);
+      padding: 110px 48px;
+    }
+
+    .swag-inner { max-width: 1200px; margin: 0 auto; }
+
+    .swag-head { margin-bottom: 64px; }
+
+    .swag-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .swag-card {
+      background: rgba(255,255,255,0.03);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      border-top: 3px solid rgba(200,255,0,0.3);
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .swag-card:nth-child(4),
+    .swag-card:nth-child(5) {
+      border-top-color: var(--teal);
+    }
+
+    .swag-card:hover { background: rgba(200,255,0,0.05); }
+
+    .swag-category {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .swag-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 32px;
+      flex: 1;
+    }
+
+    /* ─── CTA ────────────────────────────────── */
+    .cta {
+      background: var(--green);
+      padding: 130px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 820px; height: 680px;
+      border: 1.5px solid rgba(57,144,165,0.22);
+      border-radius: 410px;
+      pointer-events: none;
+    }
+
+    .cta::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 630px; height: 520px;
+      border: 1.5px solid rgba(57,144,165,0.13);
+      border-radius: 315px;
+      pointer-events: none;
+    }
+
+    .cta-inner { position: relative; z-index: 2; }
+
+    .cta-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 36px;
+    }
+
+    .cta-title em {
+      font-style: italic;
+      color: var(--neon);
+    }
+
+    .cta-body {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      margin: 0 auto 52px;
+      line-height: 1.72;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── INSTAGRAM ──────────────────────────── */
+    .instagram {
+      background: var(--dark-bg);
+      padding: 80px 48px;
+      text-align: center;
+    }
+
+    .instagram-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .instagram-handle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--neon);
+      margin-bottom: 44px;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+
+    .instagram-handle:hover { opacity: 0.75; }
+
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      max-width: 980px;
+      margin: 0 auto 36px;
+    }
+
+    .insta-post {
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .insta-post img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s, opacity 0.35s;
+    }
+
+    .insta-post:hover img { transform: scale(1.06); opacity: 0.85; }
+
+    /* ─── FOOTER ─────────────────────────────── */
+    footer {
+      background: linear-gradient(180deg, rgba(57,144,165,0.1) 0%, var(--dark-bg) 28%);
+      border-top: 1px solid rgba(57,144,165,0.2);
+      padding: 64px 48px 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 220px;
+      line-height: 1.65;
+    }
+
+    .footer-links { display: flex; gap: 64px; }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 22px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-col ul a {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .footer-usatf {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ─── FADE-IN ANIMATION ──────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 960px) {
+      .offseason-banner { font-size: 0.82rem; padding: 8px 16px; }
+      nav { padding: 18px 24px; top: 36px; }
+      nav.scrolled { padding: 12px 24px; top: 36px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-content { padding: 0 24px 72px; }
+      .scroll-hint { right: 24px; }
+      .hero-oval { display: none; }
+
+      .about { grid-template-columns: 1fr; }
+      .about-media { min-height: 420px; }
+      .about-media::after { display: none; }
+      .about-content { padding: 64px 28px; }
+
+      .pillars { padding: 80px 24px; }
+      .pillars-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .pillars-grid { grid-template-columns: 1fr; gap: 3px; }
+
+      .feature-img { height: 50vh; }
+
+      .photo-split { grid-template-columns: 1fr; height: auto; }
+      .split-panel { height: 360px; }
+      .split-panel:first-child::after { display: none; }
+
+      .schedule { padding: 80px 24px; }
+      .schedule-cards { grid-template-columns: 1fr; }
+      .location-bar { flex-direction: column; align-items: flex-start; padding: 32px 28px; }
+
+      .offer { padding: 80px 24px; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .offer-item { border-right: none; }
+
+      .swag { padding: 80px 24px; }
+      .swag-grid { grid-template-columns: 1fr 1fr; }
+
+      .cta { padding: 90px 24px; }
+      .cta::before, .cta::after { display: none; }
+
+      .instagram { padding: 60px 24px; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+
+      footer { padding: 52px 24px 28px; }
+      .footer-top { flex-direction: column; gap: 40px; }
+      .footer-links { flex-direction: column; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ═══ OFF-SEASON BANNER ═══════════════════════ -->
+<div class="offseason-banner">
+  <strong>Season 3</strong> is underway &mdash; Thursdays <strong>6:30 PM</strong> &middot; Sundays <strong>3:00 PM</strong>
+</div>
+
+<!-- ═══ NAV ════════════════════════════════════ -->
+<nav id="main-nav" aria-label="Main navigation">
+  <a href="#" class="nav-logo">
+    <img src="assets/logo-transparent.svg" alt="">
+    Tempo T&amp;F
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#schedule">Practice</a></li>
+    <li><a href="#offer">What We Offer</a></li>
+    <li><a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener" class="nav-cta">Join Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <button class="mobile-nav-close" id="mobile-close" aria-label="Close menu">&times;</button>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#schedule" class="mobile-link">Practice</a>
+  <a href="#offer" class="mobile-link">What We Offer</a>
+  <a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener" class="mobile-link">Join Us</a>
+</div>
+
+
+<!-- ═══ HERO ════════════════════════════════════ -->
+<main id="main-content">
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="assets/hero-video.mov" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-oval"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Sacramento, CA &mdash; Est. October 2024</p>
+    <h1 class="hero-title">Take Back<br>The Track.</h1>
+    <p class="hero-sub">
+      Tempo is Sacramento's home for adult track &amp; field.
+      No matter how long you've been away, there's a lane for you.
+    </p>
+    <div class="hero-actions">
+      <a href="#schedule" class="btn btn-neon">Find a Practice</a>
+      <a href="#about" class="btn btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="scroll-hint-line"></div>
+    Scroll
+  </div>
+</section>
+
+
+<!-- ═══ MARQUEE ════════════════════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Speed</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Strength</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Community</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Sacramento</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Drop-In Welcome</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">USATF Registered</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">18+ Athletes</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Speed</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Strength</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Community</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Sacramento</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">Drop-In Welcome</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">USATF Registered</span>
+    <span class="marquee-sep">&#8226;</span>
+    <span class="marquee-item">18+ Athletes</span>
+    <span class="marquee-sep">&#8226;</span>
+  </div>
+</div>
+
+
+<!-- ═══ ABOUT ═══════════════════════════════════ -->
+<section class="about" id="about">
+
+  <div class="about-media">
+    <img src="assets/img-7866.jpg" alt="Tempo Track and Field athlete in starting position on the track" style="object-position: center top;">
+  </div>
+
+  <div class="about-content">
+    <p class="section-label--dark section-label">Who We Are</p>
+    <h2 class="section-title">The Track<br>Doesn't<br>Forget You.</h2>
+    <p class="section-body about-body">
+      Track and field can feel like an individual sport and as an adult, getting back to it can feel even more isolating. That's exactly why we created Tempo.
+    </p>
+    <p class="section-body about-body">
+      We're a USATF registered club open to anyone 18 or older who wants to train, compete, and be part of something real. Most of our members are former high school and collegiate athletes returning to the track after 10+ years and loving every second of it.
+    </p>
+    <p class="section-body">
+      Whether you're reconnecting with events you loved back then, or trying new ones for the first time, Tempo makes the sport approachable again.
+    </p>
+    <div class="founders-block">
+      <p class="founders-eyebrow">Founded October 2024 by</p>
+      <p class="founders-names">Mikaela Williams, Jasmine Lewis &amp; Vendela Williams</p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ═══ PILLARS ══════════════════════════════════ -->
+<section class="pillars">
+  <div class="pillars-head">
+    <h2 class="pillars-head-title">What<br>Drives <em>Us.</em></h2>
+    <p class="pillars-head-sub">Three things we believe every athlete deserves at any age, any level.</p>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <h3 class="pillar-title">Speed</h3>
+      <p class="pillar-desc">Structured, intentional training that helps you get faster, sharper, and more confident on the track week after week.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">02</div>
+      <h3 class="pillar-title">Strength</h3>
+      <p class="pillar-desc">Great performances start with a strong foundation. We develop athletes who are durable, powerful, and built to compete.</p>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">03</div>
+      <h3 class="pillar-title">Community</h3>
+      <p class="pillar-desc">The real reason people stay. A crew that shows up for each other on the track, at meets, and well beyond it.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ FULL-WIDTH FEATURE IMAGE ═════════════════ -->
+<div class="feature-img">
+  <!-- Wide stadium group run -->
+  <img src="assets/dscn-9506.jpg" alt="Tempo athletes running at practice" style="object-position: center 55%;">
+  <div class="feature-img-overlay"></div>
+  <div class="feature-img-text">
+    <p class="feature-img-label">Every Thursday &amp; Sunday</p>
+    <h3 class="feature-img-title">Show Up.<br>Put In Work.</h3>
+  </div>
+</div>
+
+
+<!-- ═══ PHOTO SPLIT ════════════════════════════ -->
+<div class="photo-split">
+
+  <div class="split-panel">
+    <img src="assets/img-2865.jpg" alt="Tempo Track & Field team"
+         style="object-position: center center;">
+    <div class="split-overlay"></div>
+    <div class="split-label">
+      <span>Train</span>
+      Compete
+    </div>
+  </div>
+
+  <div class="split-panel">
+    <img src="assets/img-2631.jpg" alt="Tempo athletes celebrating together"
+         style="object-position: center 20%;">
+    <div class="split-overlay"></div>
+    <div class="split-label">
+      <span>Find your people</span>
+      Connect
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══ SCHEDULE ══════════════════════════════ -->
+<section class="schedule" id="schedule">
+  <div class="schedule-inner">
+
+    <div class="schedule-head">
+      <p class="section-label--dark section-label">Practice Schedule</p>
+      <h2 class="section-title">Two Days.<br>Every Week.</h2>
+      <p class="section-body" style="max-width: 480px; margin-top: 8px;">
+        $10 drop-in per practice, or $40/month for full membership. No experience required &mdash; just show up.
+      </p>
+    </div>
+
+    <div class="schedule-cards">
+      <div class="sched-card reveal">
+        <div class="sched-day">Sunday</div>
+        <div class="sched-time">3:00 PM</div>
+        <p class="sched-desc">
+          Our main session. A full practice covering speed training and strength. The perfect first practice for new members.
+        </p>
+        <span class="sched-badge">All Levels Welcome</span>
+      </div>
+      <div class="sched-card reveal">
+        <div class="sched-day">Thursday</div>
+        <div class="sched-time">6:30 PM</div>
+        <p class="sched-desc">
+          Mid-week session to sharpen technique and stay consistent. A great way to build speed and endurance between Sunday practices.
+        </p>
+        <span class="sched-badge">All Levels Welcome</span>
+      </div>
+    </div>
+
+    <div class="location-bar">
+      <div>
+        <div class="location-label">Where To Find Us</div>
+        <div class="location-name">Sacramento, CA</div>
+        <p class="location-note">Location details and practice updates shared in Heylo</p>
+      </div>
+        </a>
+        <a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener" class="btn btn-ghost">
+          Join Heylo
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══ WHAT WE OFFER ════════════════════════ -->
+<section class="offer" id="offer">
+  <div class="offer-inner">
+    <p class="section-label--dark section-label">What We Offer</p>
+    <h2 class="section-title" style="max-width:640px;">Everything You Need<br>To Compete Again.</h2>
+
+    <div class="offer-grid">
+      <div class="offer-item reveal">
+        <div class="offer-num">01Training</div>
+        <h3 class="offer-title">Structured Workouts</h3>
+        <p class="offer-desc">Every practice is purposeful. We train for speed, technique, and competition with guidance tailored to adult athletes returning to the sport.</p>
+      </div>
+      <div class="offer-item reveal">
+        <div class="offer-num">02Gear</div>
+        <h3 class="offer-title">Club Uniforms</h3>
+        <p class="offer-desc">Look like a team, feel like a team. Tempo uniforms are available for purchase so you can represent on the track and at meets.</p>
+      </div>
+      <div class="offer-item reveal">
+        <div class="offer-num">03Competition</div>
+        <h3 class="offer-title">Meet Registration</h3>
+        <p class="offer-desc">Want to compete? We handle the logistics. We organize meet registration so all you have to do is show up and run.</p>
+      </div>
+      <div class="offer-item reveal">
+        <div class="offer-num">04People</div>
+        <h3 class="offer-title">Real Community</h3>
+        <p class="offer-desc">The real reason people stay. A crew that cheers for each other, pushes each other, and shows up every single week.</p>
+      </div>
+      <div class="offer-item reveal">
+        <div class="offer-num">05Pricing</div>
+        <h3 class="offer-title">Drop-In or Member</h3>
+        <p class="offer-desc">Drop in for $10 per practice, or become a member for $40/month. No commitments required to get started &mdash; just show up.</p>
+      </div>
+      <div class="offer-item reveal">
+        <div class="offer-num">06Official</div>
+        <h3 class="offer-title">USATF Registered</h3>
+        <p class="offer-desc">As an official USATF club, your membership opens doors to sanctioned competitions and the broader track &amp; field community.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══ SWAG ══════════════════════════════════ -->
+<section class="swag" id="swag">
+  <div class="swag-inner">
+    <div class="swag-head">
+      <p class="section-label">Club Shop</p>
+      <h2 class="section-title section-title--white">Gear Up.<br>Rep the Club.</h2>
+      <p class="section-body" style="color:rgba(255,255,255,0.5); max-width:480px; margin-top:8px;">
+        Official Tempo gear, available through CustomInk. Orders ship direct to you.
+      </p>
+    </div>
+    <div class="swag-grid">
+      <div class="swag-card reveal">
+        <div class="swag-category">Headwear</div>
+        <div class="swag-name">Tempo Cap</div>
+        <a href="https://www.customink.com/designs/tempo%20cap/swf0-00d4-bsjn/share?pc=EMAIL-40778&utm_campaign=shared%20design&utm_source=share%20link&utm_medium=shared%20design&utm_content=shared%20desktop" target="_blank" rel="noopener" class="btn btn-neon" style="font-size:0.85rem; padding:12px 24px; align-self:flex-start;" aria-label="Shop Tempo Cap on CustomInk (opens in new tab)">Shop on CustomInk</a>
+      </div>
+      <div class="swag-card reveal">
+        <div class="swag-category">Apparel</div>
+        <div class="swag-name">Tempo Graphic Tee</div>
+        <a href="https://www.customink.com/designs/Tempo%20Graphic%20Tee/swf0-00d4-bt9n/share?pc=EMAIL-40778&utm_campaign=shared%20design&utm_source=share%20link&utm_medium=shared%20design&utm_content=shared%20desktop" target="_blank" rel="noopener" class="btn btn-neon" style="font-size:0.85rem; padding:12px 24px; align-self:flex-start;" aria-label="Shop Tempo Graphic Tee on CustomInk (opens in new tab)">Shop on CustomInk</a>
+      </div>
+      <div class="swag-card reveal">
+        <div class="swag-category">Apparel</div>
+        <div class="swag-name">Badger Logo Tee</div>
+        <a href="https://www.customink.com/designs/Tempo%20Badger%20Logo%20Tee/swf0-00d3-wsg8/share?pc=EMAIL-40778&utm_campaign=shared%20design&utm_source=share%20link&utm_medium=shared%20design&utm_content=shared%20desktop" target="_blank" rel="noopener" class="btn btn-neon" style="font-size:0.85rem; padding:12px 24px; align-self:flex-start;" aria-label="Shop Tempo Badger Logo Tee on CustomInk (opens in new tab)">Shop on CustomInk</a>
+      </div>
+      <div class="swag-card reveal">
+        <div class="swag-category">Apparel</div>
+        <div class="swag-name">Tempo White Tee</div>
+        <a href="https://www.customink.com/designs/TEMPOwhite/swf0-00d0-n2mu/share?pc=EMAIL-40778&utm_campaign=shared%20design&utm_source=share%20link&utm_medium=shared%20design&utm_content=shared%20desktop" target="_blank" rel="noopener" class="btn btn-neon" style="font-size:0.85rem; padding:12px 24px; align-self:flex-start;" aria-label="Shop Tempo White Tee on CustomInk (opens in new tab)">Shop on CustomInk</a>
+      </div>
+      <div class="swag-card reveal">
+        <div class="swag-category">Apparel</div>
+        <div class="swag-name">Quarter Zip<br>Green</div>
+        <a href="https://www.customink.com/designs/tempo%20quarter%20zip%20green/swf0-00d4-btg6/share?pc=EMAIL-40778&utm_campaign=shared%20design&utm_source=share%20link&utm_medium=shared%20design&utm_content=shared%20desktop" target="_blank" rel="noopener" class="btn btn-neon" style="font-size:0.85rem; padding:12px 24px; align-self:flex-start;" aria-label="Shop Tempo Quarter Zip Green on CustomInk (opens in new tab)">Shop on CustomInk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ CTA ═══════════════════════════════════ -->
+<section class="cta" id="join">
+  <div class="cta-inner">
+    <p class="section-label">Ready To Run?</p>
+    <h2 class="cta-title">Your<br><em>Lane</em><br>Awaits.</h2>
+    <p class="cta-body">
+      Drop in for $10 or join as a member for $40/month. No experience needed &mdash; just show up and meet the team. Open to all adults 18+.
+    </p>
+    <div class="cta-actions">
+      <a href="https://www.instagram.com/tempo.track/" target="_blank" rel="noopener" class="btn btn-neon">
+        Follow on Instagram
+      </a>
+      <a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener" class="btn btn-ghost">Join on Heylo for Practice Updates</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ INSTAGRAM ════════════════════════════ -->
+<section class="instagram">
+  <p class="instagram-title">Follow the Journey</p>
+  <a href="https://www.instagram.com/tempo.track/" target="_blank" rel="noopener" class="instagram-handle">
+    @tempo.track
+  </a>
+  <!-- Swap these with real Instagram screenshots or embed a widget -->
+  <div class="instagram-grid">
+    <div class="insta-post"><img src="assets/img-2865.jpg" alt="Tempo team" style="object-position:center center;"></div>
+    <div class="insta-post"><img src="assets/img-2640.jpg" alt="Tempo at a meet" style="object-position:center top;"></div>
+    <div class="insta-post"><img src="assets/img-2639.jpg" alt="Sprinting" style="object-position:center 40%;"></div>
+    <div class="insta-post"><img src="assets/img-2631.jpg" alt="Celebrating" style="object-position:center 20%;"></div>
+    <div class="insta-post"><img src="assets/img-2643.jpg" alt="Practice" style="object-position:center top;"></div>
+  </div>
+  <a href="https://www.instagram.com/tempo.track/" target="_blank" rel="noopener" class="btn btn-neon" style="margin-top:8px;">
+    See More on Instagram
+  </a>
+</section>
+
+
+</main>
+
+<!-- ═══ FOOTER ════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <img src="assets/logo-transparent.svg" alt="Tempo Track & Field" style="height:120px; width:auto; display:block; margin-bottom:14px;">
+      <div class="footer-brand-name">Tempo Track &amp; Field</div>
+      <p class="footer-tagline">Sacramento's home for adult track &amp; field. Est. October 2024.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Club</h4>
+        <ul>
+          <li><a href="#about">About Tempo</a></li>
+          <li><a href="#schedule">Practice Schedule</a></li>
+          <li><a href="#offer">What We Offer</a></li>
+          <li><a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener">Join Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/tempo.track/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.heylo.com/invite/8717c28a-d913-445c-8b18-ec9dd1cbd7c7" target="_blank" rel="noopener">Join on Heylo</a></li>
+          <li><a href="mailto:tempotrackandfield@gmail.com">Email Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="participant-agreement.html">Participant Agreement</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2026 Tempo Track &amp; Field. All rights reserved.</p>
+    <p class="footer-usatf">USATF Registered Club &mdash; Sacramento, CA</p>
+  </div>
+</footer>
+
+
+<script>
+  // ── Sticky nav
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── Mobile menu
+  const hamburger   = document.getElementById('hamburger');
+  const mobileNav   = document.getElementById('mobile-nav');
+  const mobileClose = document.getElementById('mobile-close');
+  hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(l =>
+    l.addEventListener('click', () => mobileNav.classList.remove('open'))
+  );
+
+  // ── Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── Scroll-triggered reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

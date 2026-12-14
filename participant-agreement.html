@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Participant Agreement | Tempo Track & Field</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:     #0f2e1d;
+      --neon:      #C8FF00;
+      --teal:      #3990a5;
+      --white:     #ffffff;
+      --off-white: #f4f3ef;
+      --light-gray:#e0dfd9;
+      --dark-bg:   #060d08;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      color: var(--green);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── TOP BAR ────────────────────────────── */
+    .topbar {
+      background: var(--green);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .topbar-logo img { height: 44px; width: auto; }
+
+    .topbar-back {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .topbar-back:hover { color: var(--neon); }
+
+    /* ─── HERO ───────────────────────────────── */
+    .doc-hero {
+      background: var(--green);
+      padding: 72px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doc-hero::after {
+      content: '';
+      position: absolute;
+      right: -80px; top: 50%;
+      transform: translateY(-50%);
+      width: 440px; height: 580px;
+      border: 1.5px solid rgba(57,144,165,0.2);
+      border-radius: 220px;
+      pointer-events: none;
+    }
+
+    .doc-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--neon);
+      margin-bottom: 16px;
+    }
+
+    .doc-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .doc-intro {
+      font-size: 1.1rem;
+      line-height: 1.72;
+      color: rgba(255,255,255,0.6);
+      max-width: 560px;
+    }
+
+    /* ─── CONTENT ────────────────────────────── */
+    .doc-body {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 80px 48px 40px;
+    }
+
+    .doc-section {
+      margin-bottom: 52px;
+    }
+
+    .doc-section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.9rem;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+
+    .doc-section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1.1em;
+      background: var(--neon);
+      margin-right: 12px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .doc-p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3d3d3d;
+      margin-bottom: 18px;
+    }
+
+    .doc-ul {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .doc-ul li {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #3d3d3d;
+      padding: 8px 0 8px 24px;
+      position: relative;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .doc-ul li:last-child { border-bottom: none; }
+
+    .doc-ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--neon);
+      border-radius: 50%;
+    }
+
+    .doc-link {
+      color: var(--teal);
+      text-underline-offset: 3px;
+    }
+
+    .doc-link:hover { color: var(--green); }
+
+    .doc-footer {
+      background: var(--green);
+      padding: 40px 48px;
+      margin-top: 0;
+      text-align: center;
+    }
+
+    .doc-footer p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+    }
+
+    .doc-footer a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      text-decoration: none;
+    }
+
+    .doc-footer a:hover { text-decoration: underline; }
+
+    /* ─── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 760px) {
+      .topbar { padding: 16px 20px; }
+      .doc-hero { padding: 52px 20px 60px; }
+      .doc-hero::after { display: none; }
+      .doc-body { padding: 52px 20px 40px; }
+      .sign-cta { padding: 28px 24px; }
+      .doc-footer { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── TOP BAR ──────────────────────────────── -->
+<div class="topbar">
+  <a href="index.html" class="topbar-logo">
+    <img src="assets/logo-transparent.svg" alt="">
+    Tempo T&amp;F
+  </a>
+  <a href="index.html" class="topbar-back">&larr; Back to Site</a>
+</div>
+
+<!-- ─── HERO ─────────────────────────────────── -->
+<div class="doc-hero">
+  <p class="doc-eyebrow">Tempo Track &amp; Field</p>
+  <h1 class="doc-title">Participant<br>Agreement</h1>
+  <p class="doc-intro">
+    This Agreement applies to everyone who takes part in Tempo Track and Field activities — Members and Drop-in Participants alike.
+  </p>
+</div>
+
+<!-- ─── BODY ─────────────────────────────────── -->
+<div class="doc-body">
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">Assumption of Risk &amp; Release</h2>
+    <p class="doc-p">
+      By signing this Agreement, I acknowledge that participation in track practices, workouts, competitions, events, and other club activities involves inherent risks, including but not limited to physical injury, illness, accidents, property damage, or death. I voluntarily assume all such risks and agree to release and hold harmless Tempo Track and Field, its owners, administrators, coaches, volunteers, organizers, and representatives from claims, demands, damages, or liability arising from my participation in club activities, except to the extent such release is prohibited by applicable law.
+    </p>
+    <p class="doc-p">
+      I understand that I am responsible for exercising reasonable judgment regarding my own physical abilities and for seeking appropriate medical advice when necessary.
+    </p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">Code of Conduct</h2>
+    <p class="doc-p">
+      I agree to follow the <a href="coc.html" class="doc-link">Tempo Track and Field Code of Conduct</a> and to treat coaches, administrators, teammates, competitors, volunteers, and other participants with respect. I will not engage in harassment, bullying, discrimination, threats, fighting, abusive behavior, intentional property damage, or conduct that interferes with the safety or operation of the club.
+    </p>
+    <p class="doc-p">
+      I understand that violations of the Code of Conduct may result in disciplinary action, including removal from an activity or suspension or termination of my participation.
+    </p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">Photo &amp; Media Release</h2>
+    <p class="doc-p">
+      I grant Tempo Track and Field, its administrators, coaches, and authorized representatives permission to photograph, film, record, and otherwise capture my image, likeness, voice, and participation during club practices, competitions, events, and activities. I authorize the club to use these photographs and recordings for legitimate club purposes, including social media, websites, promotional materials, advertisements, newsletters, and other club communications, without compensation to me.
+    </p>
+    <p class="doc-p">
+      I understand that I may contact the club at <a href="mailto:tempotrackandfield@gmail.com" class="doc-link">tempotrackandfield@gmail.com</a> about concerns over a particular use of my image.
+    </p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">Suspension &amp; Removal</h2>
+    <p class="doc-p">
+      I understand and agree that Tempo Track and Field's administrators may suspend or terminate my membership or participation, or prohibit me from taking part in club activities, at any time when, in their judgment, my conduct, behavior, or continued participation is inconsistent with the safety, rules, Code of Conduct, or interests of the club. The club may take such action with or without prior notice, subject to applicable law.
+    </p>
+  </div>
+
+  <div class="doc-section">
+    <h2 class="doc-section-title">Fees</h2>
+    <ul class="doc-ul">
+      <li>Members pay a membership fee of <strong>$40 per month</strong>, due according to the payment schedule set by the club on Heylo.</li>
+      <li>Drop-in Participants pay <strong>$10 per practice</strong>, due before the practice begins.</li>
+      <li>Participants with unpaid fees may not take part in practices, workouts, competitions, or other club activities.</li>
+      <li>Fees are generally non-refundable, including when a Participant is unable to attend or chooses not to. The Club Administrator may, at their sole discretion, approve a full or partial refund, a fee waiver, or another accommodation based on the circumstances. Any such refund or accommodation is discretionary and does not obligate the club to do the same in similar circumstances.</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────── -->
+<div class="doc-footer">
+  <p>Questions about this Agreement?</p>
+  <a href="mailto:tempotrackandfield@gmail.com">tempotrackandfield@gmail.com</a>
+</div>
+
+</body>
+</html>
