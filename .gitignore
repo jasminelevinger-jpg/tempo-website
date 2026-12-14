@@ -1,7 +1,7 @@
 .DS_Store
 assets/.DS_Store
 *.HEIC
-hero-video.mov
+# hero-video.mov is included in git
 acne-safe-checker/
 Projects/
 *.zip
